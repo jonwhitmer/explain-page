@@ -1,22 +1,23 @@
 # Explain page
 
-A skill for Devin (and other coding agents that read `SKILL.md` folders). Ask it to explain something, and it writes one easy, picture-filled page that opens in your browser.
+A skill for Claude Code, Devin and other coding agents that read `SKILL.md` folders. Ask it to explain something, and it writes one easy, picture-filled page that opens in your browser.
 
 See how a page looks: download [`explain-page/example.html`](explain-page/example.html) and double-click it.
 
 ## Put it on your computer
 
-**The easy way.** Paste this to Devin:
+**The easy way.** Paste this to your agent:
 
-> Download https://github.com/jonwhitmer/explain-page and copy its explain-page folder into the .agents/skills folder in my home folder. Then tell me if you can see the skill.
+> Download https://github.com/jonwhitmer/explain-page and copy its explain-page folder into the folder in my home folder where you look for skills (.claude/skills for Claude Code, .agents/skills for Devin). Then tell me if you can see the skill.
 
 **By hand.**
 
 1. Press the green **Code** button on this page, then **Download ZIP**. Unpack it.
 2. Copy the inner `explain-page` folder (the one with `SKILL.md` in it) to:
-   - Mac: `~/.agents/skills/explain-page`
-   - Windows: `C:\Users\YOUR-NAME\.agents\skills\explain-page`
-3. Start a new chat in Devin.
+   - Claude Code: `.claude/skills/explain-page` in your home folder
+   - Devin: `.agents/skills/explain-page` in your home folder
+   - Your home folder is `~` on a Mac and `C:\Users\YOUR-NAME` on Windows
+3. Start a new chat.
 
 ## Use it
 

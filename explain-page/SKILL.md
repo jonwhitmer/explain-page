@@ -11,7 +11,7 @@ The look is finished. You write the words and the drawings. `example.html` in th
 
 ## Steps
 
-1. **Learn the subject first.** Read the real code, files, tickets or documents. For outside facts use official sources. Never guess.
+1. **Learn the subject first.** Read the real code, files, tickets or documents. For outside facts use official sources and link them. Could not look something up? Say on the page that it is from memory and unchecked. Never invent a source.
 2. **Find the answer.** Ask: what is the one thing the reader must walk away with? That becomes the headline.
 3. **Plan 6 to 9 sections.** One idea each, in the order a beginner needs them. Give each section one picture.
 4. **Make the file:** `node <this folder>/page.js new <name>.html`. No Node? Copy `template.html`. Save it where the user asked, or in the current folder. Do not add it to git.
@@ -40,11 +40,12 @@ Write like a smart friend who explains something across a table to a person who 
 1. The small top line: subject and date.
 2. `h1`: the answer in plain words. One part may be green with `<em>`.
 3. `deck`: the whole answer in two or three short sentences.
-4. The `you` box: `you todo` with exact steps if the reader must do something, or `you none` if it is reading only.
-5. Sections. Each one: `h2`, two or three short sentences, one picture.
-6. If the reader has to do something: numbered steps, one action each.
-7. What to watch out for, and what you could not check.
-8. `bottom`: the one thing to remember. Sources as links under it.
+4. Sections. Each one: `h2`, two or three short sentences, one picture.
+5. If the subject is something people do (set up, repair, cook): numbered steps, one action each.
+6. What to watch out for, and what you could not check.
+7. `bottom`: the one thing to remember. Under it `src`: the sources as links, if you used any.
+
+The page only explains. It is not a message or a report to the person who asked: no to-do box, no "nothing to do", no "what I need from you", no questions to answer, no answer buttons, no progress news. A question for them belongs in the chat.
 
 ## Limits
 
@@ -71,13 +72,12 @@ Every picture must show something words can't: an order, a size, a before and af
 ## Parts you may use
 
 ```html
-<div class="you todo"><div class="you-tag">For you to do</div><p>...</p></div>
-<div class="you none"><div class="you-tag">Nothing to do</div><p>...</p></div>
 <div class="nums"><div class="num g"><div class="n">84%</div><div class="l">what this number means</div></div></div>
 <div class="fig"><svg viewBox="0 0 640 200" role="img" aria-label="..." style="width:100%;height:auto;display:block">...</svg><div class="cap">...</div></div>
 <div class="fig"><img src="data:image/jpeg;base64,..." alt="..."><div class="cap">...</div></div>
 <div class="sowhat"><h4><span class="chip ok">Proven</span> ...</h4><p>...</p></div>
 <div class="bottom"><h3>The bottom line</h3><p>...</p></div>
+<p class="src">Sources: <a href="https://...">name of the page</a></p>
 ```
 
 `num` takes `b` blue, `g` green, `a` amber or `r` red, four numbers at most. `sowhat` can add `warn` or `bad`. Chips: `ok` for Proven (you saw the evidence), `mb` for Likely or My take, `no` for Not true. Normal `h2`, `h3`, `p`, `ul`, `ol`, `table` and `code` are styled too.

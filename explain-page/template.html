@@ -9,8 +9,6 @@
   --grn:#15803d; --red:#b91c1c; --amb:#a16207; --blu:#1d4ed8; --pur:#7e22ce; --cy:#0e7490;
   --okbg:#f0fdf4; --okln:#bbf7d0; --nobg:#fef2f2; --noln:#fecaca;
   --mbbg:#fefce8; --mbln:#fde68a; --codebg:#f4f4f4;
-  --todobg:#fffbeb; --todoln:#f1e2a6; --todotag:#92400e;
-  --askbg:#f3f7ff; --askln:#cfdcf7; --asktag:#1d4ed8;
   --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;
  }
  @media (prefers-color-scheme: dark){
@@ -20,8 +18,6 @@
    --grn:#3fb950; --red:#f85149; --amb:#e3b341; --blu:#58a6ff; --pur:#bc8cff; --cy:#39c5cf;
    --okbg:#10291a; --okln:#1d4a2a; --nobg:#2a1210; --noln:#5c2320;
    --mbbg:#2a2109; --mbln:#5a4415; --codebg:#2f2f2f;
-   --todobg:rgba(250,204,21,.07); --todoln:rgba(250,204,21,.3); --todotag:#facc15;
-   --askbg:rgba(96,165,250,.08); --askln:rgba(96,165,250,.3); --asktag:#93c5fd;
   }
  }
  :root[data-theme="dark"]{
@@ -30,8 +26,6 @@
    --grn:#3fb950; --red:#f85149; --amb:#e3b341; --blu:#58a6ff; --pur:#bc8cff; --cy:#39c5cf;
    --okbg:#10291a; --okln:#1d4a2a; --nobg:#2a1210; --noln:#5c2320;
    --mbbg:#2a2109; --mbln:#5a4415; --codebg:#2f2f2f;
-   --todobg:rgba(250,204,21,.07); --todoln:rgba(250,204,21,.3); --todotag:#facc15;
-   --askbg:rgba(96,165,250,.08); --askln:rgba(96,165,250,.3); --asktag:#93c5fd;
  }
  *{box-sizing:border-box}
  html{color-scheme:light dark}
@@ -102,16 +96,6 @@
  .sowhat p{margin:0 0 10px}
  .sowhat p:last-child{margin-bottom:0}
  
- .you{border:1px solid var(--todoln);background:var(--todobg);color:var(--tx);border-radius:12px;
-  padding:18px 22px;margin:28px 0}
- .you.ask{border-color:var(--askln);background:var(--askbg)}
- .you.none{border-color:var(--okln);background:var(--okbg);padding:12px 20px}
- .you-tag{font:600 16px/1.3 var(--font);margin:0 0 10px;color:var(--todotag)}
- .you.ask .you-tag{color:var(--asktag)}
- .you.none .you-tag{color:var(--grn);margin-bottom:6px}
- .you p,.you li,.you ol,.you ul{color:inherit}
- .you p:last-child,.you ol:last-child,.you ul:last-child{margin-bottom:0}
- .you b{color:inherit}
  .bottom{background:var(--card);border:1px solid var(--line);border-radius:12px;
   padding:28px 28px;margin:48px 0 0}
  .bottom h3{margin-top:0}
@@ -126,7 +110,6 @@
 <div class="bar"><div class="kick">Replace me: subject &#183; date</div><button id="theme" type="button" aria-label="Switch color theme"></button></div>
 <h1>Replace me: the answer as a headline</h1>
 <p class="deck">Replace me: the whole answer in two or three short sentences.</p>
-<div class="you none"><div class="you-tag">Nothing to do</div><p>Replace me: say this is reading only. Or use class "you todo" and say exactly what to do.</p></div>
 
 <h2>Replace me: what this thing is, from zero</h2>
 <p>Replace me: two or three short sentences, with an everyday comparison.</p>
@@ -146,12 +129,12 @@
   return matchMedia('(prefers-color-scheme: dark)').matches;
  }
  function paint(){ b.innerHTML=(dark()?SUN:MOON)+'<span>'+(dark()?'Light':'Dark')+'</span>'; }
- try{ var s=localStorage.getItem('explainer-theme'); if(s) r.setAttribute('data-theme',s); }catch(e){}
+ try{ var s=localStorage.getItem('explain-page-theme'); if(s) r.setAttribute('data-theme',s); }catch(e){}
  paint();
  b.addEventListener('click',function(){
   var next=dark()?'light':'dark';
   r.setAttribute('data-theme',next);
-  try{ localStorage.setItem('explainer-theme',next); }catch(e){}
+  try{ localStorage.setItem('explain-page-theme',next); }catch(e){}
   paint();
  });
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);

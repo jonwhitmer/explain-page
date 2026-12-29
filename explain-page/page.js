@@ -67,8 +67,7 @@ function check(html, { long = false, template = fs.readFileSync(TEMPLATE, 'utf8'
   if (/Replace me/i.test(html)) faults.push('"Replace me" is still in the page');
   if (/<(style|script|link|iframe)\b/i.test(body)) faults.push('the page has its own style, script, link or iframe: use only the parts in SKILL.md');
   if (!/<h1\b/i.test(body)) faults.push('no headline (h1)');
-  const h2 = body.search(/<h2\b/i), you = body.search(/<div class="you (todo|none)"/i);
-  if (you < 0 || (h2 >= 0 && you > h2)) faults.push('no "you" box above the first section: it says what the reader must do, or that there is nothing to do');
+  if (/<(textarea|input|select|form)\b/i.test(body)) faults.push('the page asks the reader to fill something in: nothing reads the answer, so write it as plain text');
 
   const open = [...body.matchAll(/<div class="fig"/gi)].map(m => m.index);
   if (open.length < LIMITS.pictures) faults.push(`${open.length} pictures, at least ${LIMITS.pictures} needed`);
